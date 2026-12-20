@@ -1,11 +1,10 @@
 # 引文核查工具（Web）
 
-基于 `检索prd.md` 实现的可部署网页应用：
+**引文核查工具**可以把论文正文里的引用标记与参考文献逐条配对。粘贴正文和文献表，点击高亮的 `[1]` 或作者年份标记，查看元数据、语境和论断支持度。
 
-- 单输入框粘贴正文 + 参考文献
-- 自动识别正文引用锚点（`[1]` / `(Author, Year)`）
-- 三维核验：元数据真伪、语境相关性、断言支持度
-- 点击高亮标签查看右侧诊断卡片（官方元数据、冲突对比、支持度雷达）
+**Citation verification for research papers.** Paste a passage and its references into the web app. Select a highlighted citation to compare the bibliographic record with the surrounding claim. The support check uses the abstract, so verify details such as subgroup results against the full text.
+
+例如，引用的论文确实存在，但摘要只说明了相关性，正文却写成因果关系。此时应回到研究设计和原始结果核查，不能只看 DOI 是否有效。
 
 ## 1. 本地运行
 
