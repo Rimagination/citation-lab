@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Rimagination/scansci-portal/main/assets/covers/citation-integrity-lab-cover.webp" alt="Citation Lab" width="600">
+</p>
+
 # Citation Lab
 
 [简体中文](./README.md) · **English**
