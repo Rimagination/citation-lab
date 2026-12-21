@@ -65,3 +65,22 @@ uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ### Render 示例
 
 在 Render 新建 Web Service 并连接仓库，根目录设为 `.`。按 [render.yaml](render.yaml) 设置构建命令 `pip install -r requirements.txt` 和启动命令 `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`。部署后用服务地址检查 `/health`，再运行内置示例。也可在 Railway、Fly.io 或自有服务器上部署。
+
+## 作者名片
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp"><img src="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp" width="800" alt="川柏同学的名片，含 GitHub 账号 Rimagination 和微信二维码。点击查看原图。"></a>
+</p>
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=Rimagination%2Fcitation-lab&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Rimagination%2Fcitation-lab&amp;type=date&amp;legend=top-left&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Rimagination%2Fcitation-lab&amp;type=date&amp;legend=top-left&amp;theme=light" width="720" alt="GitHub Star 变化曲线 · Rimagination/citation-lab">
+    </picture>
+  </a>
+</p>
+
+[查看交互版 Star History](https://www.star-history.com/?repos=Rimagination%2Fcitation-lab&type=date&legend=top-left)
