@@ -2,11 +2,15 @@
   <img src="https://raw.githubusercontent.com/Rimagination/scansci-portal/main/assets/covers/citation-integrity-lab-cover.webp" alt="Citation Lab" width="600">
 </p>
 
+<div align="center">
+
 # Citation Lab · 引文核查工具
 
 **简体中文** · [English](./README.en.md)
 
 **[打开引文核查](https://citation.scansci.com/)**，把论文正文里的引用标记与参考文献配对，检查书目信息、引用语境和论断支持度。
+
+</div>
 
 ## 先核查一个示例
 
