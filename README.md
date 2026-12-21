@@ -1,50 +1,67 @@
-# 引文核查工具（Web）
+# Citation Lab · 引文核查工具
 
-**引文核查工具**可以把论文正文里的引用标记与参考文献逐条配对。粘贴正文和文献表，点击高亮的 `[1]` 或作者年份标记，查看元数据、语境和论断支持度。
+**简体中文** · [English](./README.en.md)
 
-**Citation verification for research papers.** Paste a passage and its references into the web app. Select a highlighted citation to compare the bibliographic record with the surrounding claim. The support check uses the abstract, so verify details such as subgroup results against the full text.
+**[打开引文核查](https://citation.scansci.com/)**，把论文正文里的引用标记与参考文献配对，检查书目信息、引用语境和论断支持度。
 
-例如，引用的论文确实存在，但摘要只说明了相关性，正文却写成因果关系。此时应回到研究设计和原始结果核查，不能只看 DOI 是否有效。
+## 先核查一个示例
 
-## 1. 本地运行
+网页会把输入交给服务端分析，元数据核查还要请求外部数据库。请先用内置示例试用，不要提交未经授权的稿件。
+
+1. 将“模式”切换到“正文+参考文献”，点击“示例”，然后点击“开始”。
+2. 在正文中点选高亮的 `[1]` 或作者年份标记，查看对应的文献记录和核查结果。
+3. 对照标题、作者、年份和 DOI，检查正文的陈述是否超出了摘要中的证据。
+
+## 两种用法
+
+| 手头的材料 | 模式 | 核对重点 |
+| --- | --- | --- |
+| 待整理的文献表 | 仅参考文献 | 查看各来源的元数据和冲突，核对后复制或导出标准格式条目 |
+| 正文及文末参考文献 | 正文+参考文献 | 对照引用锚点、文献条目和论断，找出需要回到原文核实的地方 |
+
+例如，论文摘要只报告相关性，正文却声称存在因果关系。即使 DOI 正确，也应回到研究方法和原始结果核实这句话。
+
+## 使用边界
+
+后端可查询 Crossref、OpenAlex、DataCite 和 Semantic Scholar。检索未命中时，先检查题名拼写和 DOI。支持度由轻量规则比较论断与摘要，无需下载模型。涉及分组结果、效应大小或研究设计时，请核对全文。
+
+<a id="1-本地运行"></a>
+
+## 本地运行
+
+在仓库根目录创建 Python 虚拟环境。按系统选择一条激活命令。
 
 ```bash
-cd citation-lab
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
 
-浏览器打开 `http://localhost:8000`。
+- Windows PowerShell 使用 `.\.venv\Scripts\Activate.ps1`。
+- macOS 或 Linux 使用 `source .venv/bin/activate`。
 
-## 2. API 概览
+```bash
+python -m pip install -r requirements.txt
+uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
 
-- `POST /api/parse`：解析正文与参考文献、提取锚点
-- `POST /api/verify/metadata`：对参考文献做 Crossref/OpenAlex 元数据核验
-- `POST /api/verify/support`：断言支持度判定（claim + abstract）
-- `POST /api/analyze`：一键完整核查（前端主入口）
+打开 [本地网页](http://localhost:8000) 或 [健康检查](http://localhost:8000/health)。服务正常时，后者返回 `{"ok":true}`。
 
-## 3. 对外发布（给别人链接直接用）
+<a id="2-api-概览"></a>
 
-可以直接部署到 Render / Railway / Fly.io / 云服务器。
+## API 与部署
+
+| 本地后端接口 | 任务 |
+| --- | --- |
+| `POST /api/parse` | 解析正文、文献表和引用锚点 |
+| `POST /api/verify/metadata` | 核查书目信息 |
+| `POST /api/verify/support` | 比较论断和摘要 |
+| `POST /api/analyze` | 执行整套核查流程 |
+
+<a id="4-当前实现说明"></a>
+
+[前端](frontend/app.js) 在本机和 `.onrender.com` 使用同源接口。其他域名默认调用 `www.scansci.com/api/citation/analyze`，自行部署时需检查路由。要扩展支持度算法，可从 [`backend/verification.py`](backend/verification.py) 的 `evaluate_support` 开始。
+
+<a id="3-对外发布给别人链接直接用"></a>
 
 ### Render 示例
 
-1. 新建 Web Service，连接代码仓库。
-2. 设置：
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
-   - Root Directory: `.`
-3. 部署完成后会得到 `https://xxxx.onrender.com`，把这个链接发给别人即可使用。
-
-## 4. 当前实现说明
-
-- 元数据核验使用 Crossref + OpenAlex 双源检索。
-- “相关性 / 支持度”采用轻量启发式语义算法（无需额外模型下载，开箱可跑）。
-- 如果后续你需要更强的 NLI，可在 `backend/verification.py` 接入云端 LLM 推理替换对应函数。
-
+在 Render 新建 Web Service 并连接仓库，根目录设为 `.`。按 [render.yaml](render.yaml) 设置构建命令 `pip install -r requirements.txt` 和启动命令 `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`。部署后用服务地址检查 `/health`，再运行内置示例。也可在 Railway、Fly.io 或自有服务器上部署。
